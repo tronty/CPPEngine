@@ -1,5 +1,5 @@
 /*
-  Copyright (c) 2015 Tuomas Roenty   http://www.tuomasronty.fi/
+  Copyright (c) 2015 Tommi Roenty   http://www.tommironty.fi/
   Licensed under The GNU Lesser General Public License, version 2.1:
       http://opensource.org/licenses/LGPL-2.1
 */
@@ -562,306 +562,6 @@ public:
 
 #define KEYTOCHAR(X) "KEY_##X"
 
-typedef enum _eKey
-{
-#if !defined(ANDROID) && !defined(OS_IPHONE) && !defined(IPHONE_SIMULATOR) && !defined(WIN_PHONE_APP) && !defined(__MINGW32__) && !defined(__MINGW64__)
-	STX_KEY_UNKNOWN	=SDLK_UNKNOWN,
-#if defined (SDL_1_2_15_BUILD)
-	STX_KEY_NUMLOCK	=SDLK_NUMLOCK,
-	STX_KEY_SCROLLOCK	=SDLK_SCROLLOCK,
-	STX_KEY_RSUPER	=SDLK_RSUPER,
-	STX_KEY_PRINT	=SDLK_PRINT,
-	STX_KEY_BREAK	=SDLK_BREAK,
-#endif
-	STX_KEY_ESCAPE	=SDLK_ESCAPE,
-	STX_KEY_KP_EQUALS	=SDLK_KP_EQUALS,
-	STX_KEY_UP		=SDLK_UP,
-	STX_KEY_DOWN	=SDLK_DOWN,
-	STX_KEY_RIGHT	=SDLK_RIGHT,
-	STX_KEY_LEFT	=SDLK_LEFT,
-	STX_KEY_INSERT	=SDLK_INSERT,
-	STX_KEY_HOME	=SDLK_HOME,
-	STX_KEY_END		=SDLK_END,
-	STX_KEY_PAGEUP	=SDLK_PAGEUP,
-	STX_KEY_PAGEDOWN	=SDLK_PAGEDOWN,
-
-	STX_KEY_KP_PERIOD	=SDLK_KP_PERIOD,
-	STX_KEY_KP_DIVIDE	=SDLK_KP_DIVIDE,
-	STX_KEY_KP_MULTIPLY	=SDLK_KP_MULTIPLY,
-	STX_KEY_KP_MINUS	=SDLK_KP_MINUS,
-	STX_KEY_KP_PLUS	=SDLK_KP_PLUS,
-	STX_KEY_KP_ENTER	=SDLK_KP_ENTER,
-
-	STX_KEY_DELETE	=SDLK_DELETE,
-	STX_KEY_CAPSLOCK	=SDLK_CAPSLOCK,
-	STX_KEY_RSHIFT	=SDLK_RSHIFT,
-	STX_KEY_LSHIFT	=SDLK_LSHIFT,
-	STX_KEY_RCTRL	=SDLK_RCTRL,
-	STX_KEY_LCTRL	=SDLK_LCTRL,
-	STX_KEY_RALT	=SDLK_RALT,
-	STX_KEY_LALT	=SDLK_LALT,
-	STX_KEY_HELP	=SDLK_HELP,
-	STX_KEY_SYSREQ	=SDLK_SYSREQ,
-	STX_KEY_MENU	=SDLK_MENU,
-
-	STX_KEY_BACKSPACE	=SDLK_BACKSPACE,
-	STX_KEY_TAB		=SDLK_TAB,
-	STX_KEY_CLEAR	=SDLK_CLEAR,
-	STX_KEY_RETURN	=SDLK_RETURN,
-	STX_KEY_PAUSE	=SDLK_PAUSE,
-	STX_KEY_SPACE	=SDLK_SPACE,
-	STX_KEY_EXCLAIM	=SDLK_EXCLAIM,
-	STX_KEY_QUOTEDBL	=SDLK_QUOTEDBL,
-	STX_KEY_HASH	=SDLK_HASH,
-	STX_KEY_DOLLAR	=SDLK_DOLLAR,
-	STX_KEY_AMPERSAND	=SDLK_AMPERSAND,
-	STX_KEY_QUOTE	=SDLK_QUOTE,
-	STX_KEY_LEFTPAREN	=SDLK_LEFTPAREN,
-	STX_KEY_RIGHTPAREN	=SDLK_RIGHTPAREN,
-	STX_KEY_ASTERISK	=SDLK_ASTERISK,
-	STX_KEY_PLUS	=SDLK_PLUS,
-	STX_KEY_COMMA	=SDLK_COMMA,
-	STX_KEY_MINUS	=SDLK_MINUS,
-	STX_KEY_PERIOD	=SDLK_PERIOD,
-	STX_KEY_SLASH	=SDLK_SLASH,
-	STX_KEY_COLON	=SDLK_COLON,
-	STX_KEY_SEMICOLON	=SDLK_SEMICOLON,
-	STX_KEY_LESS	=SDLK_LESS,
-	STX_KEY_EQUALS	=SDLK_EQUALS,
-	STX_KEY_GREATER	=SDLK_GREATER,
-	STX_KEY_QUESTION	=SDLK_QUESTION,
-	STX_KEY_AT		=SDLK_AT,
-	STX_KEY_LEFTBRACKET	=SDLK_LEFTBRACKET,
-	STX_KEY_BACKSLASH	=SDLK_BACKSLASH,
-	STX_KEY_RIGHTBRACKET=SDLK_RIGHTBRACKET,
-	STX_KEY_CARET	=SDLK_CARET,
-	STX_KEY_UNDERSCORE	=SDLK_UNDERSCORE,
-	STX_KEY_BACKQUOTE	=SDLK_BACKQUOTE,
-
-	STX_KEY_F1		=SDLK_F1,
-	STX_KEY_F2		=SDLK_F2,
-	STX_KEY_F3		=SDLK_F3,
-	STX_KEY_F4		=SDLK_F4,
-	STX_KEY_F5		=SDLK_F5,
-	STX_KEY_F6		=SDLK_F6,
-	STX_KEY_F7		=SDLK_F7,
-	STX_KEY_F8		=SDLK_F8,
-	STX_KEY_F9		=SDLK_F9,
-	STX_KEY_F10		=SDLK_F10,
-	STX_KEY_F11		=SDLK_F11,
-	STX_KEY_F12		=SDLK_F12,
-	STX_KEY_F13		=SDLK_F13,
-	STX_KEY_F14		=SDLK_F14,
-	STX_KEY_F15		=SDLK_F15,
-#if defined(SDL_2_0_5_BUILD)
-	STX_KEY_KP0		=SDLK_KP_0,
-	STX_KEY_KP1		=SDLK_KP_1,
-	STX_KEY_KP2		=SDLK_KP_2,
-	STX_KEY_KP3		=SDLK_KP_3,
-	STX_KEY_KP4		=SDLK_KP_4,
-	STX_KEY_KP5		=SDLK_KP_5,
-	STX_KEY_KP6		=SDLK_KP_6,
-	STX_KEY_KP7		=SDLK_KP_7,
-	STX_KEY_KP8		=SDLK_KP_8,
-	STX_KEY_KP9		=SDLK_KP_9,
-#elif defined(SDL_1_2_15_BUILD)
-        KEY_KP0		=SDLK_KP0,
-    KEY_KP1		=SDLK_KP1,
-    KEY_KP2		=SDLK_KP2,
-    KEY_KP3		=SDLK_KP3,
-    KEY_KP4		=SDLK_KP4,
-    KEY_KP5		=SDLK_KP5,
-    KEY_KP6		=SDLK_KP6,
-    KEY_KP7		=SDLK_KP7,
-    KEY_KP8		=SDLK_KP8,
-    KEY_KP9		=SDLK_KP9,
-#endif
-	STX_KEY_0		=SDLK_0,
-	STX_KEY_1		=SDLK_1,
-	STX_KEY_2		=SDLK_2,
-	STX_KEY_3		=SDLK_3,
-	STX_KEY_4		=SDLK_4,
-	STX_KEY_5		=SDLK_5,
-	STX_KEY_6		=SDLK_6,
-	STX_KEY_7		=SDLK_7,
-	STX_KEY_8		=SDLK_8,
-	STX_KEY_9		=SDLK_9,
-
-	STX_KEY_a		=SDLK_a,
-	STX_KEY_b		=SDLK_b,
-	STX_KEY_c		=SDLK_c,
-	STX_KEY_d		=SDLK_d,
-	STX_KEY_e		=SDLK_e,
-	STX_KEY_f		=SDLK_f,
-	STX_KEY_g		=SDLK_g,
-	STX_KEY_h		=SDLK_h,
-	STX_KEY_i		=SDLK_i,
-	STX_KEY_j		=SDLK_j,
-	STX_KEY_k		=SDLK_k,
-	STX_KEY_l		=SDLK_l,
-	STX_KEY_m		=SDLK_m,
-	STX_KEY_n		=SDLK_n,
-	STX_KEY_o		=SDLK_o,
-	STX_KEY_p		=SDLK_p,
-	STX_KEY_q		=SDLK_q,
-	STX_KEY_r		=SDLK_r,
-	STX_KEY_s		=SDLK_s,
-	STX_KEY_t		=SDLK_t,
-	STX_KEY_u		=SDLK_u,
-	STX_KEY_v		=SDLK_v,
-	STX_KEY_w		=SDLK_w,
-	STX_KEY_x		=SDLK_x,
-	STX_KEY_y		=SDLK_y,
-	STX_KEY_z		=SDLK_z,
-	STX_KEY_PERCENT	=SDLK_PERCENT,
-#else
-	STX_KEY_UNKNOWN	,
-	STX_KEY_ESCAPE	,//=SDLK_ESCAPE,
-	STX_KEY_KP_EQUALS	,//=SDLK_KP_EQUALS,
-	STX_KEY_UP		,//=SDLK_UP,
-	STX_KEY_DOWN	,//=SDLK_DOWN,
-	STX_KEY_RIGHT	,//=SDLK_RIGHT,
-	STX_KEY_LEFT	,//=SDLK_LEFT,
-	STX_KEY_INSERT	,//=SDLK_INSERT,
-	STX_KEY_HOME	,//=SDLK_HOME,
-	STX_KEY_END		,//=SDLK_END,
-	STX_KEY_PAGEUP	,//=SDLK_PAGEUP,
-	STX_KEY_PAGEDOWN	,//=SDLK_PAGEDOWN,
-
-	STX_KEY_KP_PERIOD	,//=SDLK_KP_PERIOD,
-	STX_KEY_KP_DIVIDE	,//=SDLK_KP_DIVIDE,
-	STX_KEY_KP_MULTIPLY	,//=SDLK_KP_MULTIPLY,
-	STX_KEY_KP_MINUS	,//=SDLK_KP_MINUS,
-	STX_KEY_KP_PLUS	,//=SDLK_KP_PLUS,
-	STX_KEY_KP_ENTER	,//=SDLK_KP_ENTER,
-
-	STX_KEY_DELETE	,//=SDLK_DELETE,
-	STX_KEY_NUMLOCK	,//=SDLK_NUMLOCK,
-	STX_KEY_CAPSLOCK	,//=SDLK_CAPSLOCK,
-	STX_KEY_SCROLLOCK	,//=SDLK_SCROLLOCK,
-	STX_KEY_RSHIFT	,//=SDLK_RSHIFT,
-	STX_KEY_LSHIFT	,//=SDLK_LSHIFT,
-	STX_KEY_RCTRL	,//=SDLK_RCTRL,
-	STX_KEY_LCTRL	,//=SDLK_LCTRL,
-	STX_KEY_RALT	,//=SDLK_RALT,
-	STX_KEY_LALT	,//=SDLK_LALT,
-	STX_KEY_RSUPER	,//=SDLK_RSUPER,
-	STX_KEY_HELP	,//=SDLK_HELP,
-	STX_KEY_PRINT	,//=SDLK_PRINT,
-	STX_KEY_SYSREQ	,//=SDLK_SYSREQ,
-	STX_KEY_BREAK	,//=SDLK_BREAK,
-	STX_KEY_MENU	,//=SDLK_MENU,
-
-	STX_KEY_BACKSPACE	,//=SDLK_BACKSPACE,
-	STX_KEY_TAB		,//=SDLK_TAB,
-	STX_KEY_CLEAR	,//=SDLK_CLEAR,
-	STX_KEY_RETURN	,//=SDLK_RETURN,
-	STX_KEY_PAUSE	,//=SDLK_PAUSE,
-	STX_KEY_SPACE	,//=SDLK_SPACE,
-	STX_KEY_EXCLAIM	,//=SDLK_EXCLAIM,
-	STX_KEY_QUOTEDBL	,//=SDLK_QUOTEDBL,
-	STX_KEY_HASH	,//=SDLK_HASH,
-	STX_KEY_DOLLAR	,//=SDLK_DOLLAR,
-	STX_KEY_AMPERSAND	,//=SDLK_AMPERSAND,
-	STX_KEY_QUOTE	,//=SDLK_QUOTE,
-	STX_KEY_LEFTPAREN	,//=SDLK_LEFTPAREN,
-	STX_KEY_RIGHTPAREN	,//=SDLK_RIGHTPAREN,
-	STX_KEY_ASTERISK	,//=SDLK_ASTERISK,
-	STX_KEY_PLUS	,//=SDLK_PLUS,
-	STX_KEY_COMMA	,//=SDLK_COMMA,
-	STX_KEY_MINUS	,//=SDLK_MINUS,
-	STX_KEY_PERIOD	,//=SDLK_PERIOD,
-	STX_KEY_SLASH	,//=SDLK_SLASH,
-	STX_KEY_COLON	,//=SDLK_COLON,
-	STX_KEY_SEMICOLON	,//=SDLK_SEMICOLON,
-	STX_KEY_LESS	,//=SDLK_LESS,
-	STX_KEY_EQUALS	,//=SDLK_EQUALS,
-	STX_KEY_GREATER	,//=SDLK_GREATER,
-	STX_KEY_QUESTION	,//=SDLK_QUESTION,
-	STX_KEY_AT		,//=SDLK_AT,
-	STX_KEY_LEFTBRACKET	,//=SDLK_LEFTBRACKET,
-	STX_KEY_BACKSLASH	,//=SDLK_BACKSLASH,
-	STX_KEY_RIGHTBRACKET,//=SDLK_RIGHTBRACKET,
-	STX_KEY_CARET	,//=SDLK_CARET,
-	STX_KEY_UNDERSCORE	,//=SDLK_UNDERSCORE,
-	STX_KEY_BACKQUOTE	,//=SDLK_BACKQUOTE,
-
-	STX_KEY_F1		,//=SDLK_F1,
-	STX_KEY_F2		,//=SDLK_F2,
-	STX_KEY_F3		,//=SDLK_F3,
-	STX_KEY_F4		,//=SDLK_F4,
-	STX_KEY_F5		,//=SDLK_F5,
-	STX_KEY_F6		,//=SDLK_F6,
-	STX_KEY_F7		,//=SDLK_F7,
-	STX_KEY_F8		,//=SDLK_F8,
-	STX_KEY_F9		,//=SDLK_F9,
-	STX_KEY_F10		,//=SDLK_F10,
-	STX_KEY_F11		,//=SDLK_F11,
-	STX_KEY_F12		,//=SDLK_F12,
-	STX_KEY_F13		,//=SDLK_F13,
-	STX_KEY_F14		,//=SDLK_F14,
-	STX_KEY_F15		,//=SDLK_F15,
-
-	STX_KEY_KP0		,//=SDLK_KP0,
-	STX_KEY_KP1		,//=SDLK_KP1,
-	STX_KEY_KP2		,//=SDLK_KP2,
-	STX_KEY_KP3		,//=SDLK_KP3,
-	STX_KEY_KP4		,//=SDLK_KP4,
-	STX_KEY_KP5		,//=SDLK_KP5,
-	STX_KEY_KP6		,//=SDLK_KP6,
-	STX_KEY_KP7		,//=SDLK_KP7,
-	STX_KEY_KP8		,//=SDLK_KP8,
-	STX_KEY_KP9		,//=SDLK_KP9,
-
-	STX_KEY_0		,//=SDLK_0,
-	STX_KEY_1		,//=SDLK_1,
-	STX_KEY_2		,//=SDLK_2,
-	STX_KEY_3		,//=SDLK_3,
-	STX_KEY_4		,//=SDLK_4,
-	STX_KEY_5		,//=SDLK_5,
-	STX_KEY_6		,//=SDLK_6,
-	STX_KEY_7		,//=SDLK_7,
-	STX_KEY_8		,//=SDLK_8,
-	STX_KEY_9		,//=SDLK_9,
-
-	STX_KEY_a		,//=SDLK_a,
-	STX_KEY_b		,//=SDLK_b,
-	STX_KEY_c		,//=SDLK_c,
-	STX_KEY_d		,//=SDLK_d,
-	STX_KEY_e		,//=SDLK_e,
-	STX_KEY_f		,//=SDLK_f,
-	STX_KEY_g		,//=SDLK_g,
-	STX_KEY_h		,//=SDLK_h,
-	STX_KEY_i		,//=SDLK_i,
-	STX_KEY_j		,//=SDLK_j,
-	STX_KEY_k		,//=SDLK_k,
-	STX_KEY_l		,//=SDLK_l,
-	STX_KEY_m		,//=SDLK_m,
-	STX_KEY_n		,//=SDLK_n,
-	STX_KEY_o		,//=SDLK_o,
-	STX_KEY_p		,//=SDLK_p,
-	STX_KEY_q		,//=SDLK_q,
-	STX_KEY_r		,//=SDLK_r,
-	STX_KEY_s		,//=SDLK_s,
-	STX_KEY_t		,//=SDLK_t,
-	STX_KEY_u		,//=SDLK_u,
-	STX_KEY_v		,//=SDLK_v,
-	STX_KEY_w		,//=SDLK_w,
-	STX_KEY_x		,//=SDLK_x,
-	STX_KEY_y		,//=SDLK_y,
-	STX_KEY_z		,//=SDLK_z,
-#endif
-	// Vulkan:
-	STX_KEY_KPADD,
-	STX_KEY_KPSUB,
-	STX_KEY_W,
-	STX_KEY_S,
-	STX_KEY_A,
-	STX_KEY_D,
-	STX_KEY_P,
-	//STX_KEY_PERCENT	,//=SDLK_PERCENT,
-} eKey;
-
 #if defined(QT_BUILD)
 /* Key state modifier keys */
 #define STX_KEY_NUMLOCK 	STX_KEY_CONTROL
@@ -879,79 +579,410 @@ typedef enum _eKey
 #define STX_KEY_RSUPER 	STX_KEY_CONTROL
 #endif
 
-/**
- * \brief Enumeration of valid key mods (possibly OR'd together).
- */
-typedef enum
-{
-#if !defined(OS_IPHONE) && !defined(IPHONE_SIMULATOR) && !defined(ANDROID)
-    STX_KMOD_NONE=KMOD_NONE,
-    STX_KMOD_LSHIFT=KMOD_LSHIFT,
-    STX_KMOD_RSHIFT=KMOD_RSHIFT,
-    STX_KMOD_LCTRL=KMOD_LCTRL,
-    STX_KMOD_RCTRL=KMOD_RCTRL,
-    STX_KMOD_LALT=KMOD_LALT,
-    STX_KMOD_RALT=KMOD_RALT,
-    STX_KMOD_LGUI=KMOD_LGUI,
-    STX_KMOD_RGUI=KMOD_RGUI,
-    STX_KMOD_NUM=KMOD_NUM,
-    STX_KMOD_CAPS=KMOD_CAPS,
-    STX_KMOD_MODE=KMOD_MODE,
-    STX_KMOD_RESERVED=KMOD_RESERVED
-#else
-    STX_KMOD_NONE,
-    STX_KMOD_LSHIFT,
-    STX_KMOD_RSHIFT,
-    STX_KMOD_LCTRL,
-    STX_KMOD_RCTRL,
-    STX_KMOD_LALT,
-    STX_KMOD_RALT,
-    STX_KMOD_LGUI,
-    STX_KMOD_RGUI,
-    STX_KMOD_NUM,
-    STX_KMOD_CAPS,
-    STX_KMOD_MODE,
-    STX_KMOD_RESERVED
-#endif
-} STX_Keymod;
-
-#if !defined(OS_IPHONE) && !defined(IPHONE_SIMULATOR) && !defined(ANDROID)
+#if 0 // !defined(OS_IPHONE) && !defined(IPHONE_SIMULATOR) && !defined(ANDROID)
 #define STX_KMOD_CTRL (STX_KMOD_RESERVED+1)
 #define STX_KMOD_SHIFT (STX_KMOD_RESERVED+2)
 #define STX_KMOD_ALT (STX_KMOD_RESERVED+3)
 #define STX_KMOD_GUI (STX_KMOD_RESERVED+4)
-#else
 #endif
 
-//if(event.key.keysym.mod & KMOD_SHIFT)
+#endif
+#if 1
+// ============================================================
+// STXinterfaces.h — korvaa eKey-enumista eteenpäin
+// ============================================================
 
-	typedef enum _eKeyButton {
-		STX_KEY_BUTTON_PRESSED
-	} eKeyButton;
+// Itsenäiset näppäinvakiot (eivät riipu SDL:stä)
+// Arvot on valittu siten, että ne ovat yhteensopivia SDL1.2/SDL2:n kanssa
+// kunhan SDL_INPUT_BUILD on määritelty (ks. CInput.cpp).
+#if defined(SDL_1_2_15_BUILD) || defined(SDL_2_0_5_BUILD)
+  #define STX_KEYVAL(x) SDLK_##x
+  #define SDL_INPUT_BUILD 1
+#else
+  // SDL-riippumattomat arvot (Android NDK / iOS / muut)
+  #define STX_KEYVAL(x) STX_KEYVAL_##x
+#endif
 
-	typedef enum _eJoyButton {
-		STX_JOYBUTTONDOWN,
-		STX_JOYBUTTONUP
-	} eJoyButton;
+// SDL-riippumattomat numeeriset arvot (vastaavat SDL1.2:n arvoja)
+enum {
+    STX_KEYVAL_UNKNOWN       = 0,
+    STX_KEYVAL_FIRST         = 0,
+    STX_KEYVAL_BACKSPACE     = 8,
+    STX_KEYVAL_TAB           = 9,
+    STX_KEYVAL_CLEAR         = 12,
+    STX_KEYVAL_RETURN        = 13,
+    STX_KEYVAL_PAUSE         = 19,
+    STX_KEYVAL_ESCAPE        = 27,
+    STX_KEYVAL_SPACE         = 32,
+    STX_KEYVAL_EXCLAIM       = 33,
+    STX_KEYVAL_QUOTEDBL      = 34,
+    STX_KEYVAL_HASH          = 35,
+    STX_KEYVAL_DOLLAR        = 36,
+    STX_KEYVAL_AMPERSAND     = 38,
+    STX_KEYVAL_QUOTE         = 39,
+    STX_KEYVAL_LEFTPAREN     = 40,
+    STX_KEYVAL_RIGHTPAREN    = 41,
+    STX_KEYVAL_ASTERISK      = 42,
+    STX_KEYVAL_PLUS          = 43,
+    STX_KEYVAL_COMMA         = 44,
+    STX_KEYVAL_MINUS         = 45,
+    STX_KEYVAL_PERIOD        = 46,
+    STX_KEYVAL_SLASH         = 47,
+    STX_KEYVAL_0             = 48,
+    STX_KEYVAL_1             = 49,
+    STX_KEYVAL_2             = 50,
+    STX_KEYVAL_3             = 51,
+    STX_KEYVAL_4             = 52,
+    STX_KEYVAL_5             = 53,
+    STX_KEYVAL_6             = 54,
+    STX_KEYVAL_7             = 55,
+    STX_KEYVAL_8             = 56,
+    STX_KEYVAL_9             = 57,
+    STX_KEYVAL_COLON         = 58,
+    STX_KEYVAL_SEMICOLON     = 59,
+    STX_KEYVAL_LESS          = 60,
+    STX_KEYVAL_EQUALS        = 61,
+    STX_KEYVAL_GREATER       = 62,
+    STX_KEYVAL_QUESTION      = 63,
+    STX_KEYVAL_AT            = 64,
+    STX_KEYVAL_LEFTBRACKET   = 91,
+    STX_KEYVAL_BACKSLASH     = 92,
+    STX_KEYVAL_RIGHTBRACKET  = 93,
+    STX_KEYVAL_CARET         = 94,
+    STX_KEYVAL_UNDERSCORE    = 95,
+    STX_KEYVAL_BACKQUOTE     = 96,
+    STX_KEYVAL_a             = 97,
+    STX_KEYVAL_b             = 98,
+    STX_KEYVAL_c             = 99,
+    STX_KEYVAL_d             = 100,
+    STX_KEYVAL_e             = 101,
+    STX_KEYVAL_f             = 102,
+    STX_KEYVAL_g             = 103,
+    STX_KEYVAL_h             = 104,
+    STX_KEYVAL_i             = 105,
+    STX_KEYVAL_j             = 106,
+    STX_KEYVAL_k             = 107,
+    STX_KEYVAL_l             = 108,
+    STX_KEYVAL_m             = 109,
+    STX_KEYVAL_n             = 110,
+    STX_KEYVAL_o             = 111,
+    STX_KEYVAL_p             = 112,
+    STX_KEYVAL_q             = 113,
+    STX_KEYVAL_r             = 114,
+    STX_KEYVAL_s             = 115,
+    STX_KEYVAL_t             = 116,
+    STX_KEYVAL_u             = 117,
+    STX_KEYVAL_v             = 118,
+    STX_KEYVAL_w             = 119,
+    STX_KEYVAL_x             = 120,
+    STX_KEYVAL_y             = 121,
+    STX_KEYVAL_z             = 122,
+    STX_KEYVAL_DELETE        = 127,
+    // Numeric keypad
+    STX_NKEYVAL_KP0           = 256,
+    STX_NKEYVAL_KP1           = 257,
+    STX_NKEYVAL_KP2           = 258,
+    STX_NKEYVAL_KP3           = 259,
+    STX_NKEYVAL_KP4           = 260,
+    STX_NKEYVAL_KP5           = 261,
+    STX_NKEYVAL_KP6           = 262,
+    STX_NKEYVAL_KP7           = 263,
+    STX_NKEYVAL_KP8           = 264,
+    STX_NKEYVAL_KP9           = 265,
+    STX_KEYVAL_KP_PERIOD     = 266,
+    STX_KEYVAL_KP_DIVIDE     = 267,
+    STX_KEYVAL_KP_MULTIPLY   = 268,
+    STX_KEYVAL_KP_MINUS      = 269,
+    STX_KEYVAL_KP_PLUS       = 270,
+    STX_KEYVAL_KP_ENTER      = 271,
+    STX_KEYVAL_KP_EQUALS     = 272,
+    // Arrows
+    STX_KEYVAL_UP            = 273,
+    STX_KEYVAL_DOWN          = 274,
+    STX_KEYVAL_RIGHT         = 275,
+    STX_KEYVAL_LEFT          = 276,
+    STX_KEYVAL_INSERT        = 277,
+    STX_KEYVAL_HOME          = 278,
+    STX_KEYVAL_END           = 279,
+    STX_KEYVAL_PAGEUP        = 280,
+    STX_KEYVAL_PAGEDOWN      = 281,
+    // Function keys
+    STX_KEYVAL_F1            = 282,
+    STX_KEYVAL_F2            = 283,
+    STX_KEYVAL_F3            = 284,
+    STX_KEYVAL_F4            = 285,
+    STX_KEYVAL_F5            = 286,
+    STX_KEYVAL_F6            = 287,
+    STX_KEYVAL_F7            = 288,
+    STX_KEYVAL_F8            = 289,
+    STX_KEYVAL_F9            = 290,
+    STX_KEYVAL_F10           = 291,
+    STX_KEYVAL_F11           = 292,
+    STX_KEYVAL_F12           = 293,
+    STX_KEYVAL_F13           = 294,
+    STX_KEYVAL_F14           = 295,
+    STX_KEYVAL_F15           = 296,
+    // Modifiers
+    STX_KEYVAL_NUMLOCK       = 300,
+    STX_KEYVAL_CAPSLOCK      = 301,
+    STX_KEYVAL_SCROLLOCK     = 302,
+    STX_KEYVAL_RSHIFT        = 303,
+    STX_KEYVAL_LSHIFT        = 304,
+    STX_KEYVAL_RCTRL         = 305,
+    STX_KEYVAL_LCTRL         = 306,
+    STX_KEYVAL_RALT          = 307,
+    STX_KEYVAL_LALT          = 308,
+    STX_KEYVAL_RMETA         = 309,
+    STX_KEYVAL_LMETA         = 310,
+    STX_KEYVAL_LSUPER        = 311,
+    STX_KEYVAL_RSUPER        = 312,
+    STX_KEYVAL_MODE          = 313,
+    STX_KEYVAL_COMPOSE       = 314,
+    // Misc
+    STX_KEYVAL_HELP          = 315,
+    STX_KEYVAL_PRINT         = 316,
+    STX_KEYVAL_SYSREQ        = 317,
+    STX_KEYVAL_BREAK         = 318,
+    STX_KEYVAL_MENU          = 319,
+    STX_KEYVAL_POWER         = 320,
+    STX_KEYVAL_EURO          = 321,
+    STX_KEYVAL_UNDO          = 322,
+    STX_KEYVAL_PERCENT       = 37,   // '%' (SDL 1.2 doesn't define; keep ascii)
+};
 
-	typedef enum _eMouseEvent {
-       STX_MOUSE_MOTION,
-       STX_MOUSE_BUTTONDOWN,
-       STX_MOUSE_BUTTONUP, /*
-	} eMouseEvent;
+typedef enum _eKey
+{
+    STX_KEY_UNKNOWN = STX_KEYVAL(UNKNOWN),
+    STX_KEY_ESCAPE  = STX_KEYVAL(ESCAPE),
+    STX_KEY_KP_EQUALS = STX_KEYVAL(KP_EQUALS),
+    STX_KEY_UP      = STX_KEYVAL(UP),
+    STX_KEY_DOWN    = STX_KEYVAL(DOWN),
+    STX_KEY_RIGHT   = STX_KEYVAL(RIGHT),
+    STX_KEY_LEFT    = STX_KEYVAL(LEFT),
+    STX_KEY_INSERT  = STX_KEYVAL(INSERT),
+    STX_KEY_HOME    = STX_KEYVAL(HOME),
+    STX_KEY_END     = STX_KEYVAL(END),
+    STX_KEY_PAGEUP  = STX_KEYVAL(PAGEUP),
+    STX_KEY_PAGEDOWN= STX_KEYVAL(PAGEDOWN),
+    STX_KEY_KP_PERIOD   = STX_KEYVAL(KP_PERIOD),
+    STX_KEY_KP_DIVIDE   = STX_KEYVAL(KP_DIVIDE),
+    STX_KEY_KP_MULTIPLY = STX_KEYVAL(KP_MULTIPLY),
+    STX_KEY_KP_MINUS    = STX_KEYVAL(KP_MINUS),
+    STX_KEY_KP_PLUS     = STX_KEYVAL(KP_PLUS),
+    STX_KEY_KP_ENTER    = STX_KEYVAL(KP_ENTER),
+    STX_KEY_DELETE      = STX_KEYVAL(DELETE),
+    STX_KEY_CAPSLOCK    = STX_KEYVAL(CAPSLOCK),
+    STX_KEY_RSHIFT      = STX_KEYVAL(RSHIFT),
+    STX_KEY_LSHIFT      = STX_KEYVAL(LSHIFT),
+    STX_KEY_RCTRL       = STX_KEYVAL(RCTRL),
+    STX_KEY_LCTRL       = STX_KEYVAL(LCTRL),
+    STX_KEY_RALT        = STX_KEYVAL(RALT),
+    STX_KEY_LALT        = STX_KEYVAL(LALT),
+    STX_KEY_HELP        = STX_KEYVAL(HELP),
+    STX_KEY_SYSREQ      = STX_KEYVAL(SYSREQ),
+    STX_KEY_MENU        = STX_KEYVAL(MENU),
+    STX_KEY_BACKSPACE   = STX_KEYVAL(BACKSPACE),
+    STX_KEY_TAB         = STX_KEYVAL(TAB),
+    STX_KEY_CLEAR       = STX_KEYVAL(CLEAR),
+    STX_KEY_RETURN      = STX_KEYVAL(RETURN),
+    STX_KEY_PAUSE       = STX_KEYVAL(PAUSE),
+    STX_KEY_SPACE       = STX_KEYVAL(SPACE),
+    STX_KEY_EXCLAIM     = STX_KEYVAL(EXCLAIM),
+    STX_KEY_QUOTEDBL    = STX_KEYVAL(QUOTEDBL),
+    STX_KEY_HASH        = STX_KEYVAL(HASH),
+    STX_KEY_DOLLAR      = STX_KEYVAL(DOLLAR),
+    STX_KEY_AMPERSAND   = STX_KEYVAL(AMPERSAND),
+    STX_KEY_QUOTE       = STX_KEYVAL(QUOTE),
+    STX_KEY_LEFTPAREN   = STX_KEYVAL(LEFTPAREN),
+    STX_KEY_RIGHTPAREN  = STX_KEYVAL(RIGHTPAREN),
+    STX_KEY_ASTERISK    = STX_KEYVAL(ASTERISK),
+    STX_KEY_PLUS        = STX_KEYVAL(PLUS),
+    STX_KEY_COMMA       = STX_KEYVAL(COMMA),
+    STX_KEY_MINUS       = STX_KEYVAL(MINUS),
+    STX_KEY_PERIOD      = STX_KEYVAL(PERIOD),
+    STX_KEY_SLASH       = STX_KEYVAL(SLASH),
+    STX_KEY_COLON       = STX_KEYVAL(COLON),
+    STX_KEY_SEMICOLON   = STX_KEYVAL(SEMICOLON),
+    STX_KEY_LESS        = STX_KEYVAL(LESS),
+    STX_KEY_EQUALS      = STX_KEYVAL(EQUALS),
+    STX_KEY_GREATER     = STX_KEYVAL(GREATER),
+    STX_KEY_QUESTION    = STX_KEYVAL(QUESTION),
+    STX_KEY_AT          = STX_KEYVAL(AT),
+    STX_KEY_LEFTBRACKET = STX_KEYVAL(LEFTBRACKET),
+    STX_KEY_BACKSLASH   = STX_KEYVAL(BACKSLASH),
+    STX_KEY_RIGHTBRACKET= STX_KEYVAL(RIGHTBRACKET),
+    STX_KEY_CARET       = STX_KEYVAL(CARET),
+    STX_KEY_UNDERSCORE  = STX_KEYVAL(UNDERSCORE),
+    STX_KEY_BACKQUOTE   = STX_KEYVAL(BACKQUOTE),
+    STX_KEY_a = STX_KEYVAL(a), STX_KEY_b = STX_KEYVAL(b),
+    STX_KEY_c = STX_KEYVAL(c), STX_KEY_d = STX_KEYVAL(d),
+    STX_KEY_e = STX_KEYVAL(e), STX_KEY_f = STX_KEYVAL(f),
+    STX_KEY_g = STX_KEYVAL(g), STX_KEY_h = STX_KEYVAL(h),
+    STX_KEY_i = STX_KEYVAL(i), STX_KEY_j = STX_KEYVAL(j),
+    STX_KEY_k = STX_KEYVAL(k), STX_KEY_l = STX_KEYVAL(l),
+    STX_KEY_m = STX_KEYVAL(m), STX_KEY_n = STX_KEYVAL(n),
+    STX_KEY_o = STX_KEYVAL(o), STX_KEY_p = STX_KEYVAL(p),
+    STX_KEY_q = STX_KEYVAL(q), STX_KEY_r = STX_KEYVAL(r),
+    STX_KEY_s = STX_KEYVAL(s), STX_KEY_t = STX_KEYVAL(t),
+    STX_KEY_u = STX_KEYVAL(u), STX_KEY_v = STX_KEYVAL(v),
+    STX_KEY_w = STX_KEYVAL(w), STX_KEY_x = STX_KEYVAL(x),
+    STX_KEY_y = STX_KEYVAL(y), STX_KEY_z = STX_KEYVAL(z),
+    STX_KEY_F1  = STX_KEYVAL(F1),  STX_KEY_F2  = STX_KEYVAL(F2),
+    STX_KEY_F3  = STX_KEYVAL(F3),  STX_KEY_F4  = STX_KEYVAL(F4),
+    STX_KEY_F5  = STX_KEYVAL(F5),  STX_KEY_F6  = STX_KEYVAL(F6),
+    STX_KEY_F7  = STX_KEYVAL(F7),  STX_KEY_F8  = STX_KEYVAL(F8),
+    STX_KEY_F9  = STX_KEYVAL(F9),  STX_KEY_F10 = STX_KEYVAL(F10),
+    STX_KEY_F11 = STX_KEYVAL(F11), STX_KEY_F12 = STX_KEYVAL(F12),
+    STX_KEY_F13 = STX_KEYVAL(F13), STX_KEY_F14 = STX_KEYVAL(F14),
+    STX_KEY_F15 = STX_KEYVAL(F15),
+#if 0 // ??? DeepSeek
+    STX_KEY_0 = STX_NKEYVAL(0), STX_KEY_1 = STX_NKEYVAL(1),
+    STX_KEY_2 = STX_NKEYVAL(2), STX_KEY_3 = STX_NKEYVAL(3),
+    STX_KEY_4 = STX_NKEYVAL(4), STX_KEY_5 = STX_NKEYVAL(5),
+    STX_KEY_6 = STX_NKEYVAL(6), STX_KEY_7 = STX_NKEYVAL(7),
+    STX_KEY_8 = STX_NKEYVAL(8), STX_KEY_9 = STX_NKEYVAL(9),
+	// STX_NKEYVAL_9
+	// STX_NKEYVAL_KP9
+    STX_KEY_KP0 = STX_NKEYVAL(KP0), STX_KEY_KP1 = STX_NKEYVAL(KP1),
+    STX_KEY_KP2 = STX_NKEYVAL(KP2), STX_KEY_KP3 = STX_NKEYVAL(KP3),
+    STX_KEY_KP4 = STX_NKEYVAL(KP4), STX_KEY_KP5 = STX_NKEYVAL(KP5),
+    STX_KEY_KP6 = STX_NKEYVAL(KP6), STX_KEY_KP7 = STX_NKEYVAL(KP7),
+    STX_KEY_KP8 = STX_NKEYVAL(KP8), STX_KEY_KP9 = STX_NKEYVAL(KP9),
+#else
+	STX_KEY_0 = STX_KEYVAL(0),
+	STX_KEY_1 = STX_KEYVAL(1),
+	STX_KEY_2 = STX_KEYVAL(2),
+	STX_KEY_3 = STX_KEYVAL(3),
+	STX_KEY_4 = STX_KEYVAL(4),
+	STX_KEY_5 = STX_KEYVAL(5),
+	STX_KEY_6 = STX_KEYVAL(6),
+	STX_KEY_7 = STX_KEYVAL(7),
+	STX_KEY_8 = STX_KEYVAL(8),
+	STX_KEY_9 = STX_KEYVAL(9),
+#if !defined(IPHONE_SIMULATOR) && !defined(OS_IPHONE) && !defined(ANDROID)
+		STX_KEY_KP0 = STX_KEYVAL(KP_0),
+		STX_KEY_KP1 = STX_KEYVAL(KP_1),
+		STX_KEY_KP2 = STX_KEYVAL(KP_2),
+		STX_KEY_KP3 = STX_KEYVAL(KP_3),
+		STX_KEY_KP4 = STX_KEYVAL(KP_4),
+		STX_KEY_KP5 = STX_KEYVAL(KP_5),
+		STX_KEY_KP6 = STX_KEYVAL(KP_6),
+		STX_KEY_KP7 = STX_KEYVAL(KP_7),
+		STX_KEY_KP8 = STX_KEYVAL(KP_8),
+		STX_KEY_KP9 = STX_KEYVAL(KP_9),
+#else
+		STX_KEY_KP0 = STX_NKEYVAL_KP0,
+		STX_KEY_KP1 = STX_NKEYVAL_KP1,
+		STX_KEY_KP2 = STX_NKEYVAL_KP2,
+		STX_KEY_KP3 = STX_NKEYVAL_KP3,
+		STX_KEY_KP4 = STX_NKEYVAL_KP4,
+		STX_KEY_KP5 = STX_NKEYVAL_KP5,
+		STX_KEY_KP6 = STX_NKEYVAL_KP6,
+		STX_KEY_KP7 = STX_NKEYVAL_KP7,
+		STX_KEY_KP8 = STX_NKEYVAL_KP8,
+		STX_KEY_KP9 = STX_NKEYVAL_KP9,
+#endif
+#endif
+#if 0 // ??? DeepSeek
+    STX_KEY_PERCENT = STX_KEYVAL(PERCENT),
+    STX_KEY_NUMLOCK    = STX_KEYVAL(NUMLOCK),
+    STX_KEY_SCROLLOCK  = STX_KEYVAL(SCROLLOCK),
+    STX_KEY_RSUPER     = STX_KEYVAL(RSUPER),
+    STX_KEY_PRINT      = STX_KEYVAL(PRINT),
+    STX_KEY_BREAK      = STX_KEYVAL(BREAK),
 
-	typedef enum _eMouseButton { */
-	   STX_MBUTTON_LEFT,
-	   STX_MBUTTON_RIGHT,
-	   STX_MBUTTON_MIDDLE,
-	   STX_MBUTTON_WHEELUP,
-	   STX_MBUTTON_WHEELDOWN
-	} eMouseButton;
+    // Vulkan-yhteensopivuus
+    STX_KEY_KPADD,
+    STX_KEY_KPSUB,
+    STX_KEY_W = STX_KEYVAL(w),
+    STX_KEY_S = STX_KEYVAL(s),
+    STX_KEY_A = STX_KEYVAL(a),
+    STX_KEY_D = STX_KEYVAL(d),
+    STX_KEY_P = STX_KEYVAL(p),
+#endif
+} eKey;
 
+// ============================================================
+// STX_Keymod — itsenäinen (ei KMOD_* riippuvuutta)
+// ============================================================
+typedef enum STX_Keymod
+{
+    STX_KMOD_NONE     = 0x0000,
+    STX_KMOD_LSHIFT   = 0x0001,
+    STX_KMOD_RSHIFT   = 0x0002,
+    STX_KMOD_LCTRL    = 0x0040,
+    STX_KMOD_RCTRL    = 0x0080,
+    STX_KMOD_LALT     = 0x0100,
+    STX_KMOD_RALT     = 0x0200,
+    STX_KMOD_LGUI     = 0x0400,
+    STX_KMOD_RGUI     = 0x0800,
+    STX_KMOD_NUM      = 0x1000,
+    STX_KMOD_CAPS     = 0x2000,
+    STX_KMOD_MODE     = 0x4000,
+    STX_KMOD_RESERVED = 0x8000
+} STX_Keymod;
+
+#define STX_KMOD_CTRL  (STX_KMOD_LCTRL  | STX_KMOD_RCTRL)
+#define STX_KMOD_SHIFT (STX_KMOD_LSHIFT | STX_KMOD_RSHIFT)
+#define STX_KMOD_ALT   (STX_KMOD_LALT   | STX_KMOD_RALT)
+#define STX_KMOD_GUI   (STX_KMOD_LGUI   | STX_KMOD_RGUI)
+
+// ============================================================
+// Muut enumit — itsenäisinä, ei SDL-riippuvuutta
+// ============================================================
+typedef enum eKeyButton {
+    STX_KEY_BUTTON_PRESSED = 1,
+    STX_KEY_BUTTON_RELEASED = 0
+} eKeyButton;
+
+typedef enum eJoyButton {
+    STX_JOYBUTTONDOWN = 0,
+    STX_JOYBUTTONUP   = 1
+} eJoyButton;
+
+typedef enum eMouseEvent {
+    STX_MOUSE_MOTION      = 0,
+    STX_MOUSE_BUTTONDOWN  = 1,
+    STX_MOUSE_BUTTONUP    = 2
+} eMouseEvent;
+
+typedef enum eMouseButton {
+    STX_MBUTTON_LEFT     = 0,
+    STX_MBUTTON_RIGHT    = 1,
+    STX_MBUTTON_MIDDLE   = 2,
+    STX_MBUTTON_WHEELUP  = 3,
+    STX_MBUTTON_WHEELDOWN= 4
+} eMouseButton;
+
+/*
+**Tärkeää:** `IInput`-luokan rajapinta pysyy **ennallaan** — se on jo alustariippumaton. Ainoa muutos on `eKey`-enum, joka nyt toimii ilman SDL:ää.
+
+Lisää `IInput`-rajapintaan nämä **valinnaiset** metodit (oletustoteutus, jotta SDL- ja Dummy-luokat eivät hajoa):
+*/
 #endif
 class IInput
 	{
 		public:
+// IInput-luokkaan, julkisiksi:
+// Kosketussyötteen tuki (Android/iOS)
+virtual int   GetTouchCount() { return 0; }
+virtual float GetTouchX(int /*idx*/) { return 0.0f; }
+virtual float GetTouchY(int /*idx*/) { return 0.0f; }
+virtual bool  IsTouchDown(int /*idx*/) { return false; }
+virtual bool  IsTouchJustDown(int /*idx*/) { return false; }
+virtual bool  IsTouchJustUp(int /*idx*/) { return false; }
+
+// Näppäimistön tila (SDL-riippumaton)
+virtual bool  IsScancodeDown(int /*scancode*/) { return false; }
+virtual const STX_Keymod& GetModState() const { static STX_Keymod m = STX_KMOD_NONE; return m; }
+
+// Tekstinsyöttö (IME / näppäimistö)
+virtual bool  HasTextInput() { return false; }
+virtual const char* GetTextInput() { static const char* s = ""; return s; }
+
+// Alustus / sammutus
+virtual bool  Init() { return true; }
+virtual void  Shutdown() {}
 public:
 virtual void SetKey(unsigned int a){}
 virtual void SetMouseX(int a){}
@@ -1503,12 +1534,13 @@ static IWindow* GetWindowInstance(tWindow a=eSDL_Window);
 static IWindow* GetWindowInstance(tWindow a=eDummy_Window);
 #endif
 
-#if 0
-static IInput* GetInputInstance(tInput a=eDummy_Input);
-#elif defined(SDL_1_2_15_BUILD) || defined(SDL_2_0_5_BUILD)
-static IInput* GetInputInstance(tInput a=eSDL_Input);
+// STX_Service-luokkaan:
+#if defined(SDL_1_2_15_BUILD) || defined(SDL_2_0_5_BUILD)
+    static IInput* GetInputInstance(tInput a = eSDL_Input);
+#elif defined(__ANDROID__) || defined(__APPLE__)
+    static IInput* GetInputInstance(tInput a = eDefault_Input);
 #else
-static IInput* GetInputInstance(tInput a=eDummy_Input);
+    static IInput* GetInputInstance(tInput a = eDummy_Input);
 #endif
 
 #if defined(SDL_1_2_15_BUILD) || defined(SDL_2_0_5_BUILD)
