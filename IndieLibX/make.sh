@@ -10,7 +10,8 @@ MESA_GL_VERSION_OVERRIDE=4.3
 
 source ./make.cnf
 
-PYTHON=`which python`
+#PYTHON=`which python`
+PYTHON='/usr/bin/python2'
 if [ -z "$PYTHON" ]; then
 	echo "Could not find python."
 	exit 1
